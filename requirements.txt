@@ -1,0 +1,4 @@
+mihrab-prayer>=1.2.2
+adhanpy>=1.0.5
+skyfield>=1.49
+numpy>=1.24

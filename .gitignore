@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.bsp
+results.csv
+summary.json
+run/
