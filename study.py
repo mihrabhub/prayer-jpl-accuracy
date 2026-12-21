@@ -57,8 +57,8 @@ load = Loader(".")
 eph = load("de440s.bsp")
 ts = load.timescale()
 sun, earth = eph["sun"], eph["earth"]
-engine = mp.PrayerEngine(mp.CalculationConfig(mode="astronomical", fajr_angle=18.0, isha_angle=17.0,
-                                              asr_madhhab="shafii", high_latitude="none", rounding="none"))
+engine = mp.PrayerEngine(mp.Rules(mode="astronomical", fajr_angle=18.0, isha_angle=17.0,
+                                 asr_madhhab="shafii", high_latitude="none", rounding="none"))
 
 
 def jpl_day(lat, lon, d):
