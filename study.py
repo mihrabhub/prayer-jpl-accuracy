@@ -57,8 +57,8 @@ load = Loader(".")
 eph = load("de440s.bsp")
 ts = load.timescale()
 sun, earth = eph["sun"], eph["earth"]
-engine = mp.PrayerEngine(mp.Rules(mode="astronomical", fajr_angle=18.0, isha_angle=17.0,
-                                 asr_madhhab="shafii", high_latitude="none", rounding="none"))
+engine = mp.PrayerEngine(mp.Rules(use="mwl", fajr_angle=18.0, isha_angle=17.0, asr="shafii",
+                                 high_latitude="none", rounding="none", elevation=False))
 
 
 def jpl_day(lat, lon, d):
@@ -122,12 +122,12 @@ def adhan_day(lat, lon, d):
 
 def solar_check(lat, lon, t_unix):
     """Altitude error of the engine's sun position at one instant, arc-seconds."""
-    sp = json.loads(mp.solar_position(int(t_unix * 1000), lat, lon))
+    sp = mp.solar_position(int(t_unix * 1000), lat, lon)
     t = ts.from_datetime(datetime.fromtimestamp(t_unix, timezone.utc))
     app = (earth + wgs84.latlon(lat, lon)).at(t).observe(sun).apparent()
     alt, _, _ = app.altaz()
     _, dec, _ = app.hadec()
-    return (sp["altitude_deg"] - alt.degrees) * 3600, (sp["declination_deg"] - dec.degrees) * 3600
+    return (sp.altitude_deg - alt.degrees) * 3600, (sp.declination_deg - dec.degrees) * 3600
 
 
 def run_city(job):
